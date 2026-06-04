@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الجامعة الأردنية - فرع العقبة</title>
+
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family: Arial;
+        }
+
+        body{
+            background:#f4f4f4;
+        }
+
+        header{
+            background:black;
+            color:white;
+            padding:20px;
+            position:relative;
+            text-align:center;
+        }
+
+        .student-name{
+            position:absolute;
+            top:20px;
+            left:20px;
+            font-size:18px;
+            background:white;
+            color:#8B0000;
+            padding:10px;
+            border-radius:10px;
+            font-weight:bold;
+        }
+
+        .logo{
+            width:120px;
+            margin-bottom:10px;
+        }
+
+        .container{
+            width:90%;
+            margin:auto;
+            margin-top:20px;
+        }
+
+        .box{
+            background:white;
+            padding:20px;
+            margin-bottom:20px;
+            border-radius:12px;
+            box-shadow:0 0 10px rgba(0,0,0,0.1);
+        }
+
+        h2{
+            color:#8B0000;
+            margin-bottom:15px;
+        }
+
+        .specializations button{
+            background:#8B0000;
+            color:white;
+            border:none;
+            padding:12px 20px;
+            margin:10px;
+            border-radius:8px;
+            cursor:pointer;
+            font-size:16px;
+        }
+
+        .specializations button:hover{
+            background:#600000;
+        }
+
+        table{
+            width:100%;
+            border-collapse:collapse;
+            margin-top:15px;
+        }
+
+        table, th, td{
+            border:1px solid #ccc;
+        }
+
+        th{
+            background:#8B0000;
+            color:white;
+        }
+
+        th, td{
+            padding:12px;
+            text-align:center;
+        }
+
+        ul{
+            line-height:40px;
+            padding-right:20px;
+        }
+
+        footer{
+            background:#222;
+            color:white;
+            text-align:center;
+            padding:15px;
+            margin-top:20px;
+        }
+
+        input{
+            padding:10px;
+            margin:5px;
+            border:1px solid #ccc;
+            border-radius:8px;
+        }
+
+        .add-btn{
+            background:#8B0000;
+            color:white;
+            border:none;
+            padding:10px 20px;
+            border-radius:8px;
+            cursor:pointer;
+        }
+
+        .add-btn:hover{
+            background:#600000;
+        }
+
+        .editable{
+            width:100%;
+            border:none;
+            text-align:center;
+            background:transparent;
+            font-size:16px;
+        }
+
+    </style>
+</head>
+
+<body>
+
+   
+<header>
+
+    <div class="student-name">
+        إعداد الطالب: يامن الفرجات
+    </div>
+
+    <!-- صورة الجامعة -->
+    <img class="logo"
+    src="data:image/jpeg;base64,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"
+    alt="شعار الجامعة الأردنية">
+
+    <h1>الجامعة الأردنية - فرع العقبة</h1>
+
+</header>
+
+
+    <div class="container">
+
+        <!-- Specializations -->
+        <div class="box">
+
+            <h2>التخصصات المتوفرة</h2>
+
+            <div class="specializations">
+
+                <button>قانون</button>
+                <button>الأمن السيبراني</button>
+                <button>أحياء</button>
+                <button>نظم المعلومات</button>
+                <button>أنظمة المعلومات الحاسوبية</button>
+                <button>إدارة الأعمال</button>
+                <button>المحاسبة</button>
+                <button>التمريض</button>
+
+            </div>
+
+        </div>
+
+        <!-- Add Student -->
+        <div class="box">
+
+            <h2>إضافة طالب جديد</h2>
+
+            <input type="text" id="name" placeholder="اسم الطالب">
+            <input type="text" id="id" placeholder="الرقم الجامعي">
+<select id="major">
+
+    <option>قانون</option>
+    <option>الأمن السيبراني</option>
+    <option>أحياء</option>
+    <option>نظم المعلومات</option>
+    <option>أنظمة المعلومات الحاسوبية</option>
+    <option>إدارة الأعمال</option>
+    <option>المحاسبة</option>
+    <option>التمريض</option>
+
+</select>
+
+            <input type="number" step="0.1" max="4" id="gpa" placeholder="المعدل من 4">
+
+
+            <button class="add-btn" onclick="addStudent()">
+                إضافة
+            </button>
+
+        </div>
+
+        <!-- Student Info -->
+        <div class="box">
+
+            <h2>بيانات الطلاب</h2>
+<!-- Average -->
+<div class="box">
+
+    <h2>متوسط معدلات جميع الطلاب</h2>
+
+    <table>
+
+        <tr>
+            <th>عدد الطلاب</th>
+            <th>المعدل العام</th>
+        </tr>
+
+        <tr>
+            <td id="studentsCount">0</td>
+            <td id="averageGpa">3.5</td>
+        </tr>
+
+    </table>
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>اسم الطالب</th>
+                        <th>الرقم الجامعي</th>
+<th>التخصص</th>
+                        <th>المعدل من 4</th>
+
+
+                    </tr>
+                </thead>
+
+                <tbody id="studentTable">
+
+                    <tr>
+                        <td>
+                            <input class="editable" value="يامن الفرجات">
+                        </td>
+
+                        <td>
+                            <input class="editable" value="3240116">
+                        </td>
+<td>
+    <input class="editable" value=" أنظمة المعلومات الحاسوبية ">
+</td>
+
+
+                        <td>
+                            <input class="editable" type="number" step="0.1" max="4" value="3.5">
+                        </td>
+
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <!-- Students List -->
+        <div class="box">
+
+            <h2>قائمة أسماء الطلاب</h2>
+
+            <ul id="studentsList">
+                <li>يامن الفرجات</li>
+            </ul>
+
+        </div>
+
+    </div>
+
+<script>
+
+    function updateAverage(){
+
+        let gpas = document.querySelectorAll(".gpa");
+
+        let total = 0;
+
+        gpas.forEach(input => {
+            total += parseFloat(input.value) || 0;
+        });
+
+        let average = total / gpas.length;
+
+        document.getElementById("studentsCount").textContent = gpas.length;
+
+        document.getElementById("averageGpa").textContent =
+            average.toFixed(2);
+
+    }
+
+    function addStudent(){
+
+        let name = document.getElementById("name").value;
+        let id = document.getElementById("id").value;
+        let gpa = document.getElementById("gpa").value;
+let major = document.getElementById("major").value;
+
+
+        if(name === "" || id === "" || gpa === ""){
+            alert("الرجاء تعبئة جميع الحقول");
+            return;
+        }
+
+        let table = document.getElementById("studentTable");
+
+        let row = table.insertRow();
+
+        row.innerHTML = `
+            <td>
+                <input class="editable" value="${name}">
+            </td>
+
+            <td>
+                <input class="editable" value="${id}">
+            </td>
+<td>
+    <input class="editable" value="${major}">
+</td>
+
+
+            <td>
+                <input class="editable gpa"
+                type="number"
+                step="0.1"
+                max="4"
+                value="${gpa}"
+                onchange="updateAverage()">
+            </td>
+        `;
+
+        let ul = document.getElementById("studentsList");
+
+        let li = document.createElement("li");
+        li.textContent = name;
+
+        ul.appendChild(li);
+
+        document.getElementById("name").value = "";
+        document.getElementById("id").value = "";
+        document.getElementById("gpa").value = "";
+
+        updateAverage();
+    }
+
+</script>
+
+
+</body>
+
+</html>
+
